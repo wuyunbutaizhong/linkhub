@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网址合集 · 常用站点索引</title>
+<meta name="description" content="常用网站合集：学校官网、软件下载站与在线课程，点击即跳转。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F0C9D2'/%3E%3Cpath d='M11 7h10v18l-5-3.8L11 25z' fill='%23A75364'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+<style>
+/* ===== 设计变量 ===== */
+:root{
+  --paper:#FCF6F7;
+  --white:#FFFFFF;
+  --ink:#2E2328;
+  --ink-soft:#6F5A63;
+  --ink-faint:#9A8A91;
+  --rose:#C0707F;
+  --rose-deep:#9E5262;
+  --pink-wash:#F7E3E8;
+  --pink-line:#EBD4DA;
+  --pink-hover:#FBF1F3;
+  --serif:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:400;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+/* 极淡纸纹，给平色底一点质地 */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.13'/%3E%3C/svg%3E");
+}
+/* 顶部一抹书签色 */
+body::after{
+  content:"";
+  position:fixed;
+  top:0;left:0;right:0;
+  height:5px;
+  background:var(--rose);
+  z-index:3;
+}
+
+.page{
+  position:relative;
+  z-index:1;
+  max-width:1080px;
+  margin:0 auto;
+  padding:0 32px 40px;
+}
+
+/* ===== 页头 ===== */
+.masthead{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:32px;
+  padding:44px 0 26px;
+}
+.masthead__lead{max-width:620px;}
+h1{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(36px,5.2vw,60px);
+  line-height:1.08;
+  letter-spacing:.04em;
+  color:var(--ink);
+}
+.masthead__sub{
+  margin:16px 0 0;
+  font-size:16px;
+  font-weight:300;
+  color:var(--ink-soft);
+  line-height:1.9;
+  max-width:34em;
+}
+.masthead__count{
+  flex:none;
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--pink-line);
+}
+.count-num{
+  font-family:var(--serif);
+  font-size:34px;
+  font-weight:500;
+  color:var(--rose-deep);
+  line-height:1;
+}
+.count-label{
+  font-size:13px;
+  color:var(--ink-faint);
+  letter-spacing:.06em;
+}
+
+/* ===== 列表 ===== */
+.list{
+  border-top:1px solid var(--pink-line);
+}
+.row{
+  display:grid;
+  grid-template-columns:68px 1fr 48px;
+  align-items:start;
+  gap:22px;
+  padding:22px 22px;
+  margin:0 -22px;
+  border-bottom:1px solid var(--pink-line);
+  text-decoration:none;
+  color:inherit;
+  border-radius:6px;
+  transition:background-color .28s ease;
+}
+.row:hover{background:var(--pink-hover);}
+.row:focus-visible{
+  outline:2px solid var(--rose);
+  outline-offset:2px;
+}
+
+.icon{
+  width:68px;height:68px;
+  display:flex;align-items:center;justify-content:center;
+  background:none;
+  color:var(--rose-deep);
+  transition:background-color .28s ease;
+}
+.icon svg{width:100%;height:100%;display:block;}
+.icon img{width:100%;height:100%;object-fit:contain;display:block;}
+/* 线稿图标在大尺寸下会偏重，单独收一点描边 */
+.icon svg[stroke]{stroke-width:1.3;}
+
+.body{display:block;min-width:0;}
+.top{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:6px 16px;
+}
+.name{
+  font-family:var(--serif);
+  font-size:29px;
+  font-weight:600;
+  letter-spacing:.02em;
+  line-height:1.35;
+  color:var(--ink);
+  transition:color .28s ease;
+}
+.row:hover .name{color:var(--rose-deep);}
+.domain{
+  font-size:13.5px;
+  font-weight:400;
+  color:var(--ink-faint);
+  letter-spacing:.02em;
+  word-break:break-all;
+}
+.desc{
+  display:block;
+  margin:8px 0 0;
+  font-size:16px;
+  font-weight:300;
+  line-height:1.85;
+  color:var(--ink-soft);
+  max-width:44em;
+}
+.kind{
+  display:flex;
+  width:max-content;
+  align-items:center;
+  gap:6px;
+  margin-top:14px;
+  font-size:12px;
+  color:var(--ink-faint);
+  letter-spacing:.08em;
+}
+.kind::before{
+  content:"";
+  width:4px;height:4px;
+  border-radius:50%;
+  background:var(--rose);
+}
+.kind.is-live{color:var(--rose-deep);}
+.kind.is-live::before{background:var(--rose-deep);}
+
+.go{
+  width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid #E3C4CD;
+  border-radius:50%;
+  color:var(--rose-deep);
+  transition:background-color .28s ease,border-color .28s ease,color .28s ease,transform .28s ease;
+}
+.go svg{width:17px;height:17px;display:block;}
+.row:hover .go{
+  background:var(--rose);
+  border-color:var(--rose);
+  color:var(--white);
+  transform:translate(2px,-2px);
+}
+
+/* ===== 编排好的入场 ===== */
+.reveal{
+  opacity:0;
+  transform:translateY(10px);
+  animation:rise .62s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.reveal[data-delay="1"]{animation-delay:.08s;}
+.reveal[data-delay="2"]{animation-delay:.16s;}
+.reveal[data-delay="3"]{animation-delay:.24s;}
+.reveal[data-delay="4"]{animation-delay:.32s;}
+@keyframes rise{to{opacity:1;transform:none;}}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;animation:none;}
+  .row,.icon,.name,.go{transition:none;}
+}
+
+/* ===== 窄屏 ===== */
+@media (max-width:760px){
+  .page{padding:0 18px 36px;}
+  .masthead{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:26px;
+    padding:36px 0 22px;
+  }
+  .masthead__sub{font-size:15px;margin-top:12px;}
+  .masthead__count{padding-bottom:0;border-bottom:none;}
+  .count-num{font-size:22px;}
+  .row{
+    grid-template-columns:52px 1fr 34px;
+    gap:14px;
+    padding:22px 12px;
+    margin:0 -12px;
+  }
+  .icon{width:52px;height:52px;}
+  .icon svg{width:100%;height:100%;}
+  .name{font-size:21.5px;}
+  .top{gap:4px 10px;}
+  .domain{font-size:12px;}
+  .desc{font-size:15px;line-height:1.8;}
+  .go{width:34px;height:34px;}
+  .go svg{width:14px;height:14px;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div class="masthead__lead reveal">
+      <h1>网址合集</h1>
+      <p class="masthead__sub">常用站点收在一处，点一下直接跳转。</p>
+    </div>
+    <div class="masthead__count reveal" data-delay="1">
+      <span class="count-num" id="count">3</span>
+      <span class="count-label">个站点</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="list" id="list"><!-- 站点由脚本渲染 --></div>
+  </main>
+
+</div>
+
+<script>
+/* ===== 站点数据：以后想加网站，照格式往数组里加一条即可 ===== */
+/* 图标两种写法：
+   1) 用内置 SVG：留 icon 字段，值是 ICONS 里的键名（campus / download / course）
+   2) 用你自己的图片：把图片放进 index.html 同级的 assets 文件夹，然后加一行
+      logo: 'assets/图片名.png',   —— 有 logo 时 icon 可以删掉
+*/
+var SITES = [
+  {
+    name: '清远职业技术学院',
+    domain: 'www.qypt.edu.cn',
+    desc: '学校官方门户，校务通知、院部动态、招生就业与采购信息都从这里发布；机电与汽车工程学院等二级学院页面也在其中。查校历、办事流程或招聘公告，先看它。',
+    url: 'https://www.qypt.edu.cn/',
+    logo: 'assets/1.png',
+  },
+  {
+    name: 'XU5 设计软件库',
+    domain: 'www.xu5.cc',
+    desc: '按平台归档的软件下载站，分 Windows、macOS、Android 与免费游戏。Windows 目录覆盖 Adobe、CAD 制图、机械与电气设计、仿真加工、办公与 AI 工具，找 SolidWorks、AutoCAD、MATLAB 这类专业软件时可以直接检索。',
+    url: 'https://www.xu5.cc/',
+    icon: 'x5'
+  },
+  {
+    name: '电机与电气控制技术（2026 秋）',
+    domain: 'xueyinonline.com',
+    desc: '清远职业技术学院罗芳老师主讲的在线课程，本期 2026-08-17 至 2027-02-16。内容包括电机、低压电器与变压器的结构原理，电气基本控制原理，以及常用机床控制线路的接线与故障排除，和电气自动化专业课直接对应。',
+    url: 'https://xueyinonline.com/detail/265740685',
+    logo: 'assets/dianji.png',
+  }
+];
+
+/* ===== 图标（内联 SVG，统一 24 网格、1.5 描边） ===== */
+var ICONS = {
+  campus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17"/><path d="M5.5 20.5V9.8L12 5.5l6.5 4.3v10.7"/><path d="M9.8 20.5v-5.2h4.4v5.2"/><path d="M12 8.9v.9"/></svg>',
+  download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8v9.6"/><path d="m8.2 10.2 3.8 3.8 3.8-3.8"/><path d="M4.8 16.2v2.4a1.6 1.6 0 0 0 1.6 1.6h11.2a1.6 1.6 0 0 0 1.6-1.6v-2.4"/></svg>',
+  course: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="1.8"/><path d="m10.2 8.2 4.3 2.3-4.3 2.3z"/><path d="M8 20.2h8"/><path d="M12 16.5v3.7"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>',
+  qypt: '<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="清远职业技术学院"><defs><linearGradient id="qyptRib" x1="0.15" y1="0" x2="0.55" y2="1"><stop offset="0" stop-color="#F82411"/><stop offset="0.42" stop-color="#F85212"/><stop offset="1" stop-color="#F8A00E"/></linearGradient><path id="qyptTop" d="M41.2 88.2A85 85 0 0 1 198.8 88.2"/><path id="qyptBot" d="M23.3 171.4A109.5 109.5 0 0 0 216.7 171.4"/></defs><circle cx="120" cy="120" r="120" fill="#18743E"/><circle cx="120" cy="120" r="115.2" fill="none" stroke="#ffffff" stroke-width="2.4"/><circle cx="120" cy="120" r="80" fill="#ffffff"/><path d="M106.6 167.3C107.7 164.1 108.6 160.8 108.6 160C108.6 158.8 108.1 158.4 104.3 156.5C100.7 154.7 97.3 152.6 90.2 147.9C89.2 147.3 83 142.3 80.8 140.4C74.1 134.6 67.3 127.2 64.1 122.2C63.1 120.6 61.8 118.6 61.3 117.9C59.8 115.7 58.7 113.3 58.7 112.2C58.7 110.8 59.5 110.9 60.3 112.3C61.6 114.7 68.5 122.9 72 126.3C77.5 131.5 83.8 136.6 90.2 140.9C98.8 146.7 115.3 155.2 115.3 153.8C115.3 153.5 114.9 153.2 114.3 153C113.1 152.6 102.3 146.7 98.4 144.3C97 143.4 94.6 141.7 93 140.5C91.4 139.4 89.9 138.3 89.6 138.1C87.9 136.9 78.2 128 75.7 125.3C70.7 119.8 66.4 113.8 63.6 108.2C60.3 101.8 58.6 96.5 58.8 93.7L59 91.7C66.4 106.5 74.3 115.8 85.3 124.8C91 129.5 94.6 132 100.8 135.7C104.6 138 115.5 143.6 119 145.1C123 146.8 130.4 149.6 131 149.6C132.3 149.6 130.6 148.6 125.5 146.5C115.7 142.4 107.3 137.8 99 132.1C88.8 125.1 81.2 118.1 74.2 109.1C70.2 104 67.4 98.7 66.2 94C63.7 84.3 68.1 76.2 77.4 73.3C82 71.8 92.1 71.8 99.1 73.2C108.7 75.2 118.8 79.1 127.7 84.3C130.1 85.7 132.1 87.2 132.3 87.6C132.6 88.5 131.1 90.4 130 90.4C129.6 90.4 127.7 89.6 125.7 88.6C120.6 86 112.7 83 105.5 81C99.7 79.4 92.3 79 88.6 80.1C82.8 81.8 80.2 85.4 80.7 91.1C80.8 92.9 81.5 95.3 82.1 96.6C84.1 100.6 89.1 106.8 93.6 110.7C96 112.8 98.4 114.9 99 115.5C104.4 120.6 124.7 132 139 137.9C145.5 140.7 147 141.2 146.2 140.4C145.4 139.5 142.2 137.9 140 137.2C138.9 136.8 137.7 136.3 137.4 136.1C137.1 135.9 135 134.7 132.7 133.5C130.4 132.3 128 130.9 127.2 130.3C126.4 129.8 125.7 129.4 125.5 129.4C124.8 129.4 121 126 121 125.4C121 125.1 121.8 122.5 122.6 119.7C126.4 107.5 129 100.4 130.5 97.7C132.6 93.9 137.6 89 141.6 86.6C144.9 84.7 152.4 82.1 157.4 81.1C163 80 174.7 77.9 175.7 77.9C176.2 77.9 176.6 78.2 176.6 78.5C176.6 78.8 175.7 80 174.6 81.1C171.6 84.2 169.1 89.8 168.1 95.6C167.6 98.3 166.8 102.3 166.4 104.5C165.2 111.1 165.2 111.2 168.6 114.9C170.2 116.7 172.5 119.3 173.7 120.8C175.8 123.5 182.2 133.1 182.7 134.3C183.2 135.7 181.3 135.1 180.6 133.6C178 128.8 165.8 114.4 164.8 115C164.5 115.2 164.2 116.5 164 118C163.8 119.5 163.2 123.6 162.7 127C161.1 136.5 159 149 158.5 152.2C157.7 156.5 156 166.9 155.1 172.5C154.6 175.2 154 178.6 153.7 180.1L153.2 182.9C107.8 182.9 102.9 182.7 102.4 182.2Z" fill="url(#qyptRib)"/><path d="M117.4 154.3C116.8 154.3 116.4 154.5 116.6 154.8C116.8 155.1 117.3 155.3 117.7 155.3C118.1 155.3 118.4 155.1 118.4 154.8Z" fill="url(#qyptRib)"/><text font-family="KaiTi,STKaiti,Songti SC,SimSun,serif" font-weight="400" fill="#ffffff" stroke="#ffffff" stroke-width="0.9" stroke-linejoin="round" font-size="25.5" letter-spacing="1.0"><textPath xlink:href="#qyptTop" href="#qyptTop" startOffset="50%" text-anchor="middle">清远职业技术学院</textPath></text><text font-family="KaiTi,STKaiti,Songti SC,SimSun,serif" font-weight="400" fill="#ffffff" stroke="#ffffff" stroke-width="0.9" stroke-linejoin="round" font-size="12.8" letter-spacing="0.45"><textPath xlink:href="#qyptBot" href="#qyptBot" startOffset="50%" text-anchor="middle">Qingyuan Polytechnic</textPath></text></svg>',
+  x5: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2.05 19.97C2.00 19.83 3.25 17.91 7.19 12.10C7.27 11.98 5.83 9.76 2.43 4.78C2.19 4.42 2.02 4.08 2.06 3.99C2.10 3.87 2.38 3.84 3.60 3.84C4.86 3.84 5.12 3.87 5.38 4.03C5.57 4.15 6.31 5.15 7.35 6.71C8.27 8.08 9.05 9.20 9.08 9.20C9.12 9.20 9.46 8.75 9.84 8.19L10.54 7.19L10.59 9.38L10.64 11.58L12.20 13.89C13.06 15.16 13.94 16.35 14.16 16.54C14.38 16.73 14.79 16.96 15.06 17.05C15.72 17.27 16.75 17.20 17.31 16.91C17.83 16.65 18.39 16.06 18.68 15.47C18.99 14.86 19.01 13.79 18.71 13.14C18.42 12.49 17.95 11.99 17.34 11.69C16.83 11.43 16.78 11.43 14.61 11.43C12.27 11.43 11.94 11.37 11.70 10.93C11.64 10.81 11.60 9.54 11.60 7.54L11.60 4.34L11.85 4.09L12.10 3.84L16.25 3.84L20.41 3.84L20.66 4.09C20.88 4.32 20.90 4.42 20.90 5.30C20.90 6.24 20.90 6.26 20.59 6.51L20.28 6.78L17.35 6.78L14.42 6.78L14.45 7.61L14.48 8.44L15.69 8.47C16.36 8.49 17.18 8.57 17.50 8.65C18.91 9.01 20.30 10.05 21.03 11.30C21.45 12.01 21.67 12.65 21.81 13.58C22.00 14.78 21.62 16.40 20.89 17.50C20.07 18.72 18.61 19.74 17.28 20.01C16.60 20.16 15.55 20.16 14.78 20.02C14.45 19.96 13.81 19.73 13.35 19.51C12.24 18.98 11.50 18.22 10.24 16.33C9.69 15.50 9.20 14.78 9.16 14.73C9.12 14.68 8.40 15.68 7.55 16.95C6.70 18.23 5.89 19.40 5.75 19.55C5.27 20.07 5.05 20.13 3.52 20.13C2.33 20.13 2.10 20.10 2.05 19.97Z" fill="#000000"/></svg>'
+};
+
+/* ===== 渲染 ===== */
+(function render(){
+  var list = document.getElementById('list');
+  var html = '';
+
+  SITES.forEach(function(site, i){
+    var delay = Math.min(i + 2, 4);
+    /* 有 logo 字段就用图片，没有就用内置 SVG 图标 */
+    var mark = site.logo ? '<img src="' + site.logo + '" alt="">' : (ICONS[site.icon] || '');
+    var iconCls = 'icon';
+    html += '<a class="row reveal" data-delay="' + delay + '" href="' + site.url + '" target="_blank" rel="noopener noreferrer"'
+         +  ' aria-label="' + site.name + '（在新标签页打开）">'
+         +    '<span class="' + iconCls + '" aria-hidden="true">' + mark + '</span>'
+         +    '<span class="body">'
+         +      '<span class="top">'
+         +        '<span class="name">' + site.name + '</span>'
+         +        '<span class="domain">' + site.domain + '</span>'
+         +      '</span>'
+         +      '<span class="desc">' + site.desc + '</span>'
+         +      (site.kind ? '<span class="kind' + (site.live ? ' is-live' : '') + '">' + site.kind + '</span>' : '')
+         +    '</span>'
+         +    '<span class="go" aria-hidden="true">' + ICONS.arrow + '</span>'
+         +  '</a>';
+  });
+
+  list.innerHTML = html;
+  document.getElementById('count').textContent = SITES.length;
+})();
+</script>
+</body>
+</html>
